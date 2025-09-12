@@ -1,33 +1,35 @@
 from connection import *
+import bcrypt
+# def user_registration():
+#     while True:
+#         name = input("Enter name: ")
+#         if name == "":
+#             print("Please enter name")
+#         else:
+#             break
 
-def add_users():
-    while True:
-        name = input("Enter name: ")
-        if name == "":
-            print("Please enter name")
-        else:
-            break
-    while True:
-        email = input ("Enter email: ")
-        if email.find("@") < 0:
-            print("Please enter a valid email")
-            continue
-        else:
-            cursor.execute(
-                "SELECT * FROM users WHERE email = ?",(email,)
-            )
-            result = cursor.fetchone()
-            if result:
-                print("Email already exist use another email")
-                continue
-            else:
-                break   
-    cursor.execute(
-        "INSERT INTO users (name,email) values (?,?)",(name,email)
-    )
-    connection.commit()
-    print(f"User {name} added successfully")    
-    
+#     while True:
+#         email = input ("Enter email: ")
+#         if email.find("@") < 0:
+#             print("Please enter a valid email")
+#             continue
+#         else:
+#             cursor.execute(
+#                 "SELECT * FROM users WHERE email = ?",(email,)
+#             )
+#             result = cursor.fetchone()
+#             if result:
+#                 print("Email already exist use another email")
+#                 continue
+#             else:
+#                 break   
+#     cursor.execute(
+#         "INSERT INTO users (name,email) values (?,?)",(name,email)
+#     )
+#     connection.commit()
+#     print(f"User {name} added successfully")    
+# user_registration()
+
 def view_users():
     cursor.execute(
         "SELECT id, name, email FROM users"
@@ -99,3 +101,33 @@ def update_users():
         else: 
             print("Invalid option chose (name/email)"); 
 
+
+def user_registration():
+    while True:
+        name = input("Enter name: ")
+        if name == "":
+            print("Please enter name")
+        else:
+            break
+
+    while True:
+        email = input ("Enter email: ")
+        if email.find("@") < 0:
+            print("Please enter a valid email")
+            continue
+        else:
+            cursor.execute(
+                "SELECT * FROM users WHERE email = ?",(email,)
+            )
+            result = cursor.fetchone()
+            if result:
+                print("Email already exist use another email")
+                continue
+            else:
+                break   
+    cursor.execute(
+        "INSERT INTO users (name,email) values (?,?)",(name,email)
+    )
+    connection.commit()
+    print(f"User {name} added successfully")    
+user_registration()
