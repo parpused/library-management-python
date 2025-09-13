@@ -1,5 +1,7 @@
 from connection import *
 import bcrypt
+import re
+import getpass
 # def user_registration():
 #     while True:
 #         name = input("Enter name: ")
@@ -109,25 +111,28 @@ def user_registration():
             print("Please enter name")
         else:
             break
-
-    while True:
-        email = input ("Enter email: ")
-        if email.find("@") < 0:
-            print("Please enter a valid email")
-            continue
-        else:
-            cursor.execute(
-                "SELECT * FROM users WHERE email = ?",(email,)
-            )
-            result = cursor.fetchone()
-            if result:
-                print("Email already exist use another email")
-                continue
-            else:
-                break   
+    email = input ("Enter email: ")
+    if not re.match(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$', email):
+        print("Invalid email format")
+        return False
     cursor.execute(
-        "INSERT INTO users (name,email) values (?,?)",(name,email)
+        "SELECT * FROM users WHERE email = ?",(email,)
+    )
+    result = cursor.fetchone()
+    if result:
+        print("Email already exist use another email")
+        return False
+    while True:         
+        password = input("Enter your password: ")
+        if len(password) < 6:
+            print("Password is to short")
+        else:
+            break
+    hashed_pass = bcrypt.hashpw(password.encode('utf-8'),bcrypt.gensalt())
+    cursor.execute(
+        "INSERT INTO users (name,email,password) values (?,?,?)",(name,email,hashed_pass.decode('utf-8'),)
     )
     connection.commit()
-    print(f"User {name} added successfully")    
+    print(f"User {name} added successfully")
+
 user_registration()
