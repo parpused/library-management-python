@@ -135,4 +135,3 @@ def user_registration():
     connection.commit()
     print(f"User {name} added successfully")
 
-user_registration()
