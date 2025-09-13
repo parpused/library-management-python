@@ -4,20 +4,20 @@ from user_functions import *
 from borrow_return_functions import *
 from login_signup_functions import *
 authentication = int(input("Do you want to Login or SignUp (1/2): "))
-
 if authentication == 1:
-    user_id = login()[1]
-    while True:
-        print("1. Borrow Books \n2. Return Books \n3. Exit")
-        choice = int(input("Enter your choice: "))
-        if choice == 1:
-            borrow(user_id= user_id)
-        elif choice == 2:
-            pass
-        elif choice == 3:
-            pass
-        else: 
-            print("Invalid choice")
+    flag, user_id = login()
+    if flag:
+        while True:
+            print("1. Borrow Books \n2. Return Books \n3. Exit")
+            choice = int(input("Enter your choice: "))
+            if choice == 1:
+                borrow(user_id= user_id)
+            elif choice == 2:
+                update_return(user_id)
+            elif choice == 3:
+                pass
+            else: 
+                print("Invalid choice")
 elif authentication == 2:
     pass
 else:
