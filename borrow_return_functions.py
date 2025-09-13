@@ -17,7 +17,6 @@ def view_all_borrowing():
     for row in cursor:
         print(row)
         
-
 def borrow_id_validate(borrow_id):
     cursor.execute("SELECT * FROM borrowing WHERE id = ?",(borrow_id,))
     result = cursor.fetchone()
@@ -48,23 +47,7 @@ def book_id_validate(book_id):
             print("Invalid ID")
             return False
         
-def borrow(book_id):
-    cursor.execute(
-        "SELECT id,copies_available FROM books WHERE id = ?",(book_id,))
-    result = cursor.fetchone()
-    if result:
-        book_id,copies_available = result
-        if copies_available > 0:
-            cursor.execute(
-                "UPDATE books SET copies_available = copies_available - 1 WHERE id = ?",(book_id,))
-            connection.commit()
-            return True
-        else:
-            return False
-    else:
-        return False    
-
-def return_book(book_id):
+def return_books(book_id):
     cursor.execute(
         "SELECT id,copies_total,copies_available FROM books WHERE id = ?",(book_id,))
     result = cursor.fetchone()
@@ -115,17 +98,26 @@ def update_return():
     cursor.execute("SELECT book_id FROM borrowing WHERE id = ?",(borrow_id,))
     result2 = cursor.fetchone()
     book_id = result2[0]
-    return_book(book_id=book_id) 
+    return_books(book_id=book_id) 
     print("Book returned successfull")
-    
-def add_borrow():
-    view_users()
-    while True:
-        user_id = input("Enter user ID: ")
-        if user_id_validate(user_id = user_id):break
+
+def borrow_books(book_id):
+    cursor.execute(
+        "SELECT id,copies_available FROM books WHERE id = ?",(book_id,))
+    result = cursor.fetchone()
+    if result:
+        book_id,copies_available = result
+        if copies_available > 0:
+            cursor.execute(
+                "UPDATE books SET copies_available = copies_available - 1 WHERE id = ?",(book_id,))
+            connection.commit()
+            return True
         else:
-            print("INVALID USER ID")
             return False
+    else:
+        return False    
+
+def borrow(user_id):
     view_all_books()
     while True:
         book_id = input("Enter book ID: ")
@@ -135,19 +127,17 @@ def add_borrow():
             return False
     borrow_date = datetime.today()
     print(f"Borrow date is {date.today()}")
-    if borrow(book_id=book_id):
+    if borrow_books(book_id=book_id):
         cursor.execute(
             "INSERT INTO borrowing (user_id, book_id, borrow_date, return_date) VALUES (?,?,?,?)",
             (user_id,book_id,borrow_date,None,)
         )
         connection.commit()
-        print("borrow successfull!")
+        print("borrow successful !")
     else:
         print("No copies available for this book")        
 
-
-        
-# def add_borrow():
+# def borrow():
 #     view_users()
 #     while True:
 #         user_id = input("Enter user ID: ")
@@ -162,13 +152,8 @@ def add_borrow():
 #         else:
 #             print("INVALID BOOK ID")
 #             return False
-#     while True:
-#         borrow_date = input("Please enter date in YYYY-MM-DD format: ")
-#         if date_validate(date=borrow_date):
-#             break
-#         else:
-#             print("Invalid date format")
-#             return False
+#     borrow_date = datetime.today()
+#     print(f"Borrow date is {date.today()}")
 #     if borrow(book_id=book_id):
 #         cursor.execute(
 #             "INSERT INTO borrowing (user_id, book_id, borrow_date, return_date) VALUES (?,?,?,?)",
@@ -177,4 +162,4 @@ def add_borrow():
 #         connection.commit()
 #         print("borrow successfull!")
 #     else:
-#         print("No copies available for this book") 
+#         print("No copies available for this book")        
