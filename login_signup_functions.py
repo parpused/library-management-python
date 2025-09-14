@@ -31,7 +31,6 @@ def sign_up():
                 print("Login failed, try again.")
                 continue
             return is_login  
-        
         elif choice == "n":
             value = user_registration()
             if value == False: 

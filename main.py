@@ -4,7 +4,15 @@ from user_functions import *
 from borrow_return_functions import *
 from login_signup_functions import *
 
-authentication = int(input("Do you want to Login or SignUp (1/2): "))
+print("Do you want to \n1. Login \n2. SignUp")
+while True:
+    authentication = int(input("Enter you choice: "))
+    if authentication < 1 or authentication > 2:
+        print("Invalid choice try again")
+        continue
+    else:
+        break  
+
 if authentication == 1:
     flag, user_id = login()
     if flag:
@@ -21,23 +29,28 @@ if authentication == 1:
             else: 
                 print("Invalid choice")
         connection.close()
+    else:
+        print("Login failed")
 elif authentication == 2:
     is_sign_up = sign_up()
     if is_sign_up[0] == True and is_sign_up[1] == None:
-        user_id =  login()[1]
-        while True:
-            print("1. Borrow Books \n2. Return Books \n3. Exit")
-            choice = int(input("Enter your choice: "))
-            if choice == 1:
-                borrow(user_id= user_id)
-            elif choice == 2:
-                update_return(user_id)
-            elif choice == 3:
-                print("Exiting !")
-                break
-            else: 
-                print("Invalid choice")
-        connection.close()
+        flag,user_id =  login()
+        if flag:
+            while True:
+                print("1. Borrow Books \n2. Return Books \n3. Exit")
+                choice = int(input("Enter your choice: "))
+                if choice == 1:
+                    borrow(user_id= user_id)
+                elif choice == 2:
+                    update_return(user_id)
+                elif choice == 3:
+                    print("Exiting !")
+                    break
+                else: 
+                    print("Invalid choice")
+            connection.close()
+        else:
+            print("Login failed")
     else:
         user_id = is_sign_up[1]
         while True:
@@ -55,6 +68,12 @@ elif authentication == 2:
         connection.close()
 else:
     print("Invalid choice")
+
+
+
+
+
+
 
 
 # while True:
