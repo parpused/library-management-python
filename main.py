@@ -3,6 +3,7 @@ from book_functions import *
 from user_functions import *
 from borrow_return_functions import *
 from login_signup_functions import *
+
 authentication = int(input("Do you want to Login or SignUp (1/2): "))
 if authentication == 1:
     flag, user_id = login()
@@ -15,11 +16,43 @@ if authentication == 1:
             elif choice == 2:
                 update_return(user_id)
             elif choice == 3:
-                pass
+                print("Exiting !")
+                break
             else: 
                 print("Invalid choice")
+        connection.close()
 elif authentication == 2:
-    pass
+    is_sign_up = sign_up()
+    if is_sign_up[0] == True and is_sign_up[1] == None:
+        user_id =  login()[1]
+        while True:
+            print("1. Borrow Books \n2. Return Books \n3. Exit")
+            choice = int(input("Enter your choice: "))
+            if choice == 1:
+                borrow(user_id= user_id)
+            elif choice == 2:
+                update_return(user_id)
+            elif choice == 3:
+                print("Exiting !")
+                break
+            else: 
+                print("Invalid choice")
+        connection.close()
+    else:
+        user_id = is_sign_up[1]
+        while True:
+            print("1. Borrow Books \n2. Return Books \n3. Exit")
+            choice = int(input("Enter your choice: "))
+            if choice == 1:
+                borrow(user_id= user_id)
+            elif choice == 2:
+                update_return(user_id)
+            elif choice == 3:
+                print("Exiting !")
+                break
+            else: 
+                print("Invalid choice")
+        connection.close()
 else:
     print("Invalid choice")
 
