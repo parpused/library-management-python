@@ -11,7 +11,7 @@ def login():
     result = cursor.fetchone()
     if not result:
         print("The email does not exists")
-        return False
+        return False,None
     user_id ,db_password = result
     password = input("Enter your password: ").strip()
     if bcrypt.checkpw(password.encode('utf-8'),db_password.encode('utf-8')):
@@ -19,7 +19,7 @@ def login():
        return True, user_id
     else:
        print("Invalid password")
-       return False
+       return False, None
 
 def sign_up():
     while True:

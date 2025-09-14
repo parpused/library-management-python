@@ -7,19 +7,6 @@ def available_books(var1, var2, var3):
     for row in cursor:
         print(row)
     
-# def show_all_books(var1, var2, var3):
-#     cursor.execute(f"SELECT {var1}, {var2}, {var3} FROM books")
-#     result = cursor.fetchall()
-#     print("\n Users List")
-#     print("-"*60)
-#     print(f"{'ID':<5} {'Name':<15} {'Email':<20}")
-#     print("-"*60)
-#     for row in result:
-#         id,name,email = row
-#         print(f"{id:<5} {name:<15} {email:<20}")
-#     for row in cursor:
-#         print(row)
-    
 def view_all_books():
     cursor.execute("SELECT id, title, author FROM books")
     result = cursor.fetchall()
@@ -30,6 +17,7 @@ def view_all_books():
     for row in result:
         id,title,author = row
         print(f"{id:<3} {title:<42} {author:<5}")
+
 def add_books():
     title =  input("Enter book title: ")
     author = input("Enter books author: ")
@@ -47,29 +35,44 @@ def add_books():
     connection.commit()
     print("Successfully entered the book")
     
-def delete_book():
-    # show_all_books(var1="id",var2="title",var3="author")
+def books_not_available():
     view_all_books()
-    book_id = int(input("Enter book id you want to delete: "))
     while True:
+        try:
+            book_id = int(input("Enter book id you want to delete: "))
+        except ValueError:
+            print("Please enter a valid integer ID")
         cursor.execute(
             "SELECT * FROM books WHERE id = ?",(book_id,)
         )
         result = cursor.fetchone()
         if not result:
-            print("Invalid ID")
-            continue
+            print("ID does not exists")
+            return False
         choice =  input("Are you sure you want to delete this ID? (y/n): ").lower()
         if choice == 'y':
             cursor.execute(
-                "DELETE FROM books WHERE id = ?",(book_id,)
-            )
+                "UPDATE Books SET is_active = 0 WHERE id = ?",
+                (book_id,))
             connection.commit()
-            print(F"Book with ID({book_id}) successfully deleted!")
-            break
+            print(f"Book with ID({book_id}) successfully deleted!")
+            return True
         else:
-            break
-            
+            print("Book not deleted")
+            return False
+books_not_available()
+# def show_all_books(var1, var2, var3):
+#     cursor.execute(f"SELECT {var1}, {var2}, {var3} FROM books")
+#     result = cursor.fetchall()
+#     print("\n Users List")
+#     print("-"*60)
+#     print(f"{'ID':<5} {'Name':<15} {'Email':<20}")
+#     print("-"*60)
+#     for row in result:
+#         id,name,email = row
+#         print(f"{id:<5} {name:<15} {email:<20}")
+#     for row in cursor:
+#         print(row)
       
 # def borrow_return():
 #     while  True:

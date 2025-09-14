@@ -2,35 +2,6 @@ from connection import *
 import bcrypt
 import re
 import getpass
-# def user_registration():
-#     while True:
-#         name = input("Enter name: ")
-#         if name == "":
-#             print("Please enter name")
-#         else:
-#             break
-
-#     while True:
-#         email = input ("Enter email: ")
-#         if email.find("@") < 0:
-#             print("Please enter a valid email")
-#             continue
-#         else:
-#             cursor.execute(
-#                 "SELECT * FROM users WHERE email = ?",(email,)
-#             )
-#             result = cursor.fetchone()
-#             if result:
-#                 print("Email already exist use another email")
-#                 continue
-#             else:
-#                 break   
-#     cursor.execute(
-#         "INSERT INTO users (name,email) values (?,?)",(name,email)
-#     )
-#     connection.commit()
-#     print(f"User {name} added successfully")    
-# user_registration()
 
 def view_users():
     cursor.execute(
@@ -47,20 +18,27 @@ def view_users():
     
 def delete_users():
     view_users()
-    user_id = int(input("Enter user id you want to delete: "))
     while True:
+        try:
+            user_id = int(input("Enter user id you want to delete: ").strip())
+        except ValueError:
+            print("Please enter a valid integer ID")
+            continue
         cursor.execute("SELECT * FROM users WHERE id = ?",(user_id,))
         result = cursor.fetchone()
         if not result:
-            print("Invalid ID")
-            continue
-        choice =  input("Are you sure you want to delete this ID? (y/n): ").lower()
+            print("ID does not exists !")
+            return False
+        choice =  input("Are you sure you want to delete this ID? (y/n): ").strip().lower()
         if choice == 'y':
             cursor.execute("DELETE FROM users WHERE id = ?",(user_id,))
             connection.commit()
             print(F"User with ID({user_id}) successfully deleted!")
+            return True
         else:
-            break    
+            print("Book not deleted")
+            return False
+        
 def update_users():
     while True:
         view_users()
@@ -135,3 +113,33 @@ def user_registration():
     connection.commit()
     print(f"User {name} added successfully")
 
+
+# def user_registration():
+#     while True:
+#         name = input("Enter name: ")
+#         if name == "":
+#             print("Please enter name")
+#         else:
+#             break
+
+#     while True:
+#         email = input ("Enter email: ")
+#         if email.find("@") < 0:
+#             print("Please enter a valid email")
+#             continue
+#         else:
+#             cursor.execute(
+#                 "SELECT * FROM users WHERE email = ?",(email,)
+#             )
+#             result = cursor.fetchone()
+#             if result:
+#                 print("Email already exist use another email")
+#                 continue
+#             else:
+#                 break   
+#     cursor.execute(
+#         "INSERT INTO users (name,email) values (?,?)",(name,email)
+#     )
+#     connection.commit()
+#     print(f"User {name} added successfully")    
+# user_registration()
